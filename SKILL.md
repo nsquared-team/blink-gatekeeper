@@ -32,7 +32,7 @@ The key identifies which connection (and therefore which upstream API) to use; t
 
 - Send the key ONLY to the Gatekeeper base URL above. Never send it to the native API's own host or to any other service.
 - Treat the key as a secret. Use it in requests, but don't repeat it in your replies, write it into files, or include it in logs or commit messages unless the user explicitly asks.
-- The key may be read-only. If a write returns the 403 read-only error below, report that to the user; don't retry it or look for a workaround.
+- The key may not be allowed to do everything. If a request returns one of the 403 permission errors below, report that to the user; don't retry it or look for a workaround.
 
 ## Asana specifics
 
@@ -60,7 +60,8 @@ A success is the upstream API's own response. Errors from Gatekeeper itself arri
 | 401 "Missing or malformed Authorization header." | No `Authorization: Bearer …` header reached Gatekeeper. | Fix the header. |
 | 401 "Invalid or expired Gatekeeper key." | The key is mistyped, revoked, or expired. | Stop and ask the user for a new key. |
 | 401 "The … connection this key proxies is no longer authorized. Reconnect it in BlinkMetrics …" | The underlying connection needs reconnecting; the key is fine. | Tell the user to reconnect it in BlinkMetrics. |
-| 403 "… read-only mode (GET requests only)." | The key blocks writes. | Report it; don't retry. |
+| 403 "… This key does not have the '…' permission." | The key's rule doesn't allow this request (`read`, `edit` or `delete`). | Report it; don't retry. |
+| 403 "… connections are read-only." | Gatekeeper only ever reads from this tool, whatever the key. | Report it; don't retry. |
 | 429 | Rate limiting, usually the native API's own limits passing through. | Wait for the `Retry-After` header (or about 60s), then retry once. |
 | 502 / 503 / 504 | Temporary problem reaching the API or verifying the key. | Retry shortly. |
 
