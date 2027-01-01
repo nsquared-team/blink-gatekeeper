@@ -8,6 +8,8 @@ Once installed, plain-language requests just work:
 
 The skill knows the Gatekeeper base URL, how to parse Asana web URLs into API calls, how to use `opt_fields`, and what every Gatekeeper error means. It also follows strict handling rules for the key (only ever sent to the Gatekeeper endpoint, never echoed or logged).
 
+If a key is set to ask for your approval, Claude shows you the approval link, waits for you, then carries on. It never approves a key itself.
+
 ## Install
 
 Into one project (recommended):
@@ -30,7 +32,7 @@ Claude Code discovers the skill automatically (as `/blink-gatekeeper`) and invok
 
 ## Getting a Gatekeeper key
 
-Keys are created in [BlinkMetrics](https://app.blinkmetrics.io) on a connection's Gatekeeper panel. The full walkthrough (creating keys, read-only rules, expiration, the Activity feed, and revocation) is in the guide:
+Keys are created in [BlinkMetrics](https://app.blinkmetrics.io) on a connection's Gatekeeper tab. The full walkthrough (creating keys, read-only rules, approvals, expiration, the Activity feed, and revocation) is in the guide:
 
 **https://blinkmetrics.com/guides/gatekeeper/**
 
